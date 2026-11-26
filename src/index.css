@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #eef2ef;
+    color: #111827;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #0b110e;
+    color: #f1f5f9;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hatched-green-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(21, 128, 61, 0.24),
+    rgba(21, 128, 61, 0.24) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+html.dark .hatched-green-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(52, 211, 153, 0.3),
+    rgba(52, 211, 153, 0.3) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
